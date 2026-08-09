@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0a0f0f;
+}
+
+/* teal glow utility */
+.glow-teal {
+  box-shadow: 0 0 24px rgba(20, 184, 166, 0.25);
+}
+
+/* subtle grid bg */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(20,184,166,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,184,166,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}

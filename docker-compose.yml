@@ -1,0 +1,67 @@
+# version: "3.9"
+
+# services:
+
+#   db:
+#     image: postgres:16-alpine
+#     restart: unless-stopped
+#     environment:
+#       POSTGRES_USER: costuser
+#       POSTGRES_PASSWORD: costpass
+#       POSTGRES_DB: costdetector
+#     volumes:
+#       - pgdata:/var/lib/postgresql/data
+#     healthcheck:
+#       test: ["CMD-SHELL", "pg_isready -U costuser -d costdetector"]
+#       interval: 5s
+#       timeout: 5s
+#       retries: 10
+
+#   backend:
+#     build: ./backend
+#     restart: unless-stopped
+#     depends_on:
+#       db:
+#         condition: service_healthy
+#     env_file: ./backend/.env
+#     environment:
+#       DATABASE_URL: postgresql://costuser:costpass@db:5432/costdetector
+#     volumes:
+#       - ~/.azure:/root/.azure
+#     ports:
+#       - "8000:8000"
+
+#   frontend:
+#     build: ./frontend
+#     restart: unless-stopped
+#     depends_on:
+#       - backend
+#     ports:
+#       - "3000:80"
+
+# volumes:
+#   pgdata:
+
+
+version: "3.9"
+
+services:
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ~/.azure:/root/.azure
+      - ./backend/secretgcp.json:/app/secretgcp.json:ro
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
